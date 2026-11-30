@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio Prático Photoshop — KINETIX LUMEN X1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta extraída da imagem de referência (3 cores principais) */
+      --pal-dark: #1E1E1E;
+      --pal-light: #EFEFEF;
+      --pal-accent: #FF3B8D;
+
+      /* M3 Surface & Content Tokens derivados estritamente da paleta */
+      --md-sys-color-primary: var(--pal-accent);
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: rgba(255, 59, 141, 0.14);
+      --md-sys-color-on-primary-container: var(--pal-dark);
+
+      --md-sys-color-background: var(--pal-light);
+      --md-sys-color-on-background: var(--pal-dark);
+      --md-sys-color-surface: var(--pal-light);
+      --md-sys-color-on-surface: var(--pal-dark);
+
+      --md-sys-color-surface-container-lowest: #FFFFFF;
+      --md-sys-color-surface-container-low: #F6F6F6;
+      --md-sys-color-surface-container: #E6E6E6;
+      --md-sys-color-surface-container-high: #DCDCDC;
+
+      --md-sys-color-on-surface-variant: #4A4A4A;
+      --md-sys-color-outline: #7A7A7A;
+      --md-sys-color-outline-variant: #D2D2D2;
+
+      --md-sys-shape-corner-small: 8px;
+      --md-sys-shape-corner-medium: 14px;
+      --md-sys-shape-corner-large: 20px;
+      --md-sys-shape-corner-extra-large: 28px;
+      --md-sys-shape-corner-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-background);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* M3 Top App Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding: 14px 24px;
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--pal-dark);
+      color: var(--pal-light);
+      padding: 6px 14px;
+      border-radius: var(--md-sys-shape-corner-full);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--pal-accent);
+    }
+
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .m3-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--md-sys-shape-corner-small);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .m3-chip .material-symbols-rounded {
+      font-size: 16px;
+      color: var(--pal-accent);
+    }
+
+    /* Page Container */
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background-color: var(--pal-dark);
+      color: var(--pal-light);
+      border-radius: var(--md-sys-shape-corner-extra-large);
+      padding: 36px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--pal-accent);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: var(--md-sys-shape-corner-full);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      color: #D4D4D4;
+      font-size: 1rem;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(239, 239, 239, 0.14);
+    }
+
+    .hero-meta-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: #A3A3A3;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-meta-item strong {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .hero-meta-item strong.accent-text {
+      color: var(--pal-accent);
+    }
+
+    /* M3 Surface Card */
+    .card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-corner-large);
+      padding: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--md-sys-shape-corner-medium);
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--pal-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* Copy items */
+    .copy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copy-box {
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-corner-medium);
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .copy-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pal-accent);
+      margin-bottom: 2px;
+    }
+
+    .copy-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--pal-dark);
+    }
+
+    .copy-btn {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--pal-dark);
+      border-radius: var(--md-sys-shape-corner-full);
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--pal-dark);
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    /* Assets list */
+    .assets-stack {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .assets-stack li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border-radius: var(--md-sys-shape-corner-medium);
+      font-size: 0.88rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .file-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--pal-dark);
+      color: var(--pal-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* MD3 Google Drive Button */
+    .md3-drive-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--md-sys-shape-corner-full);
+      background-color: var(--pal-accent);
+      color: var(--pal-light);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: 1.5px solid var(--pal-dark);
+      box-shadow: 0 2px 6px rgba(30, 30, 30, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .md3-drive-btn:hover {
+      background-color: var(--pal-dark);
+      color: var(--pal-light);
+      box-shadow: 0 4px 10px rgba(30, 30, 30, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .md3-drive-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 3px rgba(30, 30, 30, 0.2);
+    }
+
+    .md3-drive-btn:focus-visible {
+      outline: 2px solid var(--pal-dark);
+      outline-offset: 3px;
+    }
+
+    .md3-drive-btn .material-symbols-rounded {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--md-sys-shape-corner-medium);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background-color: var(--md-sys-color-surface-container-low);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .check-row.done {
+      border-color: var(--pal-accent);
+      background-color: var(--md-sys-color-primary-container);
+    }
+
+    .check-row input {
+      accent-color: var(--pal-accent);
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pal-dark);
+    }
+
+    .check-row small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .rule-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--md-sys-shape-corner-medium);
+      background-color: var(--pal-dark);
+      color: var(--pal-light);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rule-note .material-symbols-rounded {
+      color: var(--pal-accent);
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Rubric Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--md-sys-shape-corner-medium);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background-color: var(--md-sys-color-surface-container-low);
+      color: var(--pal-dark);
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface-variant);
+      vertical-align: top;
+    }
+
+    td strong {
+      color: var(--pal-dark);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pts-tag {
+      display: inline-block;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--pal-accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: var(--md-sys-shape-corner-full);
+      white-space: nowrap;
+    }
+
+    /* Delivery Footer Card */
+    .delivery-card {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      border: 1.5px solid var(--pal-dark);
+      border-radius: var(--md-sys-shape-corner-extra-large);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .delivery-copy {
+      max-width: 580px;
+    }
+
+    .delivery-copy h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--pal-dark);
+      margin-bottom: 4px;
+    }
+
+    .delivery-copy p {
+      font-size: 0.88rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-pill">
+        <span class="dot"></span>
+        PHOTOSHOP • DESAFIO PRÁTICO
+      </div>
+      <div class="chips-row">
+        <span class="m3-chip"><span class="material-symbols-rounded">schedule</span> 1h30</span>
+        <span class="m3-chip"><span class="material-symbols-rounded">grade</span> 0,0 a 10,0</span>
+        <span class="m3-chip"><span class="material-symbols-rounded">draft</span> 1 entregável: .PSD</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="hero">
+      <span class="hero-tag">Briefing • Key Visual</span>
+      <h1>KINETIX LUMEN X1</h1>
+      <p>
+        Crie o <strong>Key Visual de lançamento</strong> do tênis de corrida profissional <strong>Kinetix Lumen X1</strong>, destacando sua tecnologia refletiva e de alta visibilidade em corridas noturnas. Integre os assets em uma fotocomposição coesa e não-destrutiva.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span>Formato</span>
+          <strong>1080 × 1350 px (4:5)</strong>
+        </div>
+        <div class="hero-meta-item">
+          <span>Resolução &amp; Cor</span>
+          <strong>72 DPI • RGB</strong>
+        </div>
+        <div class="hero-meta-item">
+          <span>Entregável Único</span>
+          <strong class="accent-text">Arquivo .PSD (camadas abertas)</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon"><span class="material-symbols-rounded">text_fields</span></div>
+            <h2>Textos Obrigatórios</h2>
+          </div>
+        </div>
+        <div class="copy-stack">
+          <div class="copy-box">
+            <div>
+              <span class="copy-label">Título Principal</span>
+              <span class="copy-value" id="t-1">DOMINE O ESCURO.</span>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyVal('t-1', this)">
+              <span class="material-symbols-rounded" style="font-size:14px;">content_copy</span> Copiar
+            </button>
+          </div>
+          <div class="copy-box">
+            <div>
+              <span class="copy-label">Texto de Apoio</span>
+              <span class="copy-value" id="t-2">Novo Kinetix Lumen X1. Amortecimento responsivo e tecnologia refletiva de alta visibilidade para quem corre sem limites, dia ou noite.</span>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyVal('t-2', this)">
+              <span class="material-symbols-rounded" style="font-size:14px;">content_copy</span> Copiar
+            </button>
+          </div>
+          <div class="copy-box">
+            <div>
+              <span class="copy-label">Selo Técnico</span>
+              <span class="copy-value" id="t-3">PLACA DE CARBONO • REFLETIVIDADE 360°</span>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyVal('t-3', this)">
+              <span class="material-symbols-rounded" style="font-size:14px;">content_copy</span> Copiar
+            </button>
+          </div>
+          <div class="copy-box">
+            <div>
+              <span class="copy-label">Assinatura</span>
+              <span class="copy-value" id="t-4">@kinetixrunning</span>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyVal('t-4', this)">
+              <span class="material-symbols-rounded" style="font-size:14px;">content_copy</span> Copiar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-icon"><span class="material-symbols-rounded">folder_open</span></div>
+            <h2>Assets da Pasta</h2>
+          </div>
+        </div>
+        <ul class="assets-stack">
+          <li><span class="file-badge">tenis_produto.jpg</span> Tênis em estúdio (fundo cinza)</li>
+          <li><span class="file-badge">fundo_pista_noturna.jpg</span> Pista e asfalto úmido à noite</li>
+          <li><span class="file-badge">textura_rastro_luz.jpg</span> Rastros luminosos (fundo preto)</li>
+          <li><span class="file-badge">textura_particulas_asfalto.jpg</span> Partículas e respingos (fundo preto)</li>
+          <li><span class="file-badge">logo_kinetix.svg</span> Vetor para inserir como Smart Object</li>
+        </ul>
+        <a
+          class="md3-drive-btn"
+          href="https://drive.google.com/drive/folders/1oQfmnptmx2F9kn1GoCOCERiy_Z_knDJ6?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="material-symbols-rounded" aria-hidden="true">folder_open</span>
+          <span>Abrir pasta no Google Drive</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon"><span class="material-symbols-rounded">task_alt</span></div>
+          <h2>Checklist Técnico</h2>
+        </div>
+      </div>
+      <div class="checklist">
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>1. Seleção e Recorte</strong>
+            <small>Tênis isolado sem bordas cinzas (Pen Tool, Select Subject ou Select and Mask).</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>2. Máscaras de Camada</strong>
+            <small>Edição não-destrutiva via Layer Masks (sem uso de Borracha/Eraser).</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>3. Modos de Mesclagem</strong>
+            <small>Rastros e partículas integrados via Screen, Lighten ou Overlay.</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>4. Ajuste de Tonalidade e Cor</strong>
+            <small>Ao menos 2 Adjustment Layers + Clipping Mask para integrar ao cenário.</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>5. Filtros Inteligentes</strong>
+            <small>Gaussian Blur ou Motion Blur não-destrutivo no fundo.</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>6. Estilos de Camada</strong>
+            <small>Efeitos (Outer Glow, Drop Shadow, Gradient) nos textos.</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>7. Integração Vetorial</strong>
+            <small>Logo importado como Smart Object.</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" onchange="toggleRow(this)">
+          <div>
+            <strong>8. Sombra e Organização</strong>
+            <small>Sombra de contato manual sob o tênis e camadas em pastas nomeadas.</small>
+          </div>
+        </label>
+      </div>
+      <div class="rule-note">
+        <span class="material-symbols-rounded">info</span>
+        <span><strong>Único entregável:</strong> envie apenas o arquivo <strong>.PSD</strong> com camadas abertas e editáveis (não achate o documento).</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="card-icon"><span class="material-symbols-rounded">rule</span></div>
+          <h2>Rubrica de Avaliação (10,0 pts)</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Critério</th>
+              <th>Avaliação no arquivo .PSD</th>
+              <th style="text-align:right;">Peso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Seleção e Recorte</strong></td>
+              <td>Recorte limpo do tênis sem franjas ou serrilhados.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,5 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Máscaras (Layer Masks)</strong></td>
+              <td>Uso não-destrutivo de máscaras (sem ferramenta Eraser).</td>
+              <td style="text-align:right;"><span class="pts-tag">1,5 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Modos de Mesclagem</strong></td>
+              <td>Fusão de rastros e partículas com Screen / Lighten / Overlay.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,5 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Tonalidade e Cor</strong></td>
+              <td>Mínimo de 2 Adjustment Layers + Clipping Mask.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,5 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. Filtros (Smart Filters)</strong></td>
+              <td>Desfoque editável aplicado como Smart Filter.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,0 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. Estilos de Camada</strong></td>
+              <td>Tipografia legível e estilizada com Layer Styles.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,0 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>7. Integração Vetorial</strong></td>
+              <td>Logotipo inserido como Smart Object.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,0 pt</span></td>
+            </tr>
+            <tr>
+              <td><strong>8. Sombra e Pastas</strong></td>
+              <td>Sombra de contato no piso, textos completos e pastas organizadas.</td>
+              <td style="text-align:right;"><span class="pts-tag">1,0 pt</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="delivery-card">
+      <div class="delivery-copy">
+        <h2>Acesso à Pasta no Google Drive</h2>
+        <p>A prova possui apenas <strong>1 entregável</strong>: o arquivo <strong>.PSD</strong> organizado com camadas abertas. Acesse a pasta pelo botão ao lado.</p>
+      </div>
+      <a
+        class="md3-drive-btn"
+        href="https://drive.google.com/drive/folders/1oQfmnptmx2F9kn1GoCOCERiy_Z_knDJ6?usp=drive_link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="material-symbols-rounded" aria-hidden="true">folder_open</span>
+        <span>Abrir pasta no Google Drive</span>
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    function copyVal(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-rounded" style="font-size:14px;">check</span> Copiado';
+        setTimeout(() => { btn.innerHTML = prev; }, 1600);
+      });
+    }
+
+    function toggleRow(cb) {
+      cb.closest('.check-row').classList.toggle('done', cb.checked);
+    }
+  </script>
+</body>
+</html>
